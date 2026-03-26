@@ -136,14 +136,20 @@ body::after {
   padding: 48px 40px 40px;
   max-width: 480px;
   width: 92%;
+  /* Never taller than 92% of the viewport — always scrollable on short screens */
+  max-height: 92dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
   color: var(--brown-deep);
   position: relative;
-  overflow: hidden;
   box-shadow:
     0 30px 80px rgba(0,0,0,0.55),
     0 0 0 2px var(--gold),
     0 0 40px -10px rgba(201,145,61,0.4);
   animation: modal-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  /* Custom scrollbar inside modal */
+  scrollbar-width: thin;
+  scrollbar-color: var(--tan) transparent;
 }
 
 /* Pulsing border glow on modal card */
@@ -877,21 +883,63 @@ body::after {
    RESPONSIVE
    ============================================ */
 
-@media (max-width: 480px) {
-  .site-header { padding: 10px 14px; }
-  .logo { font-size: 0.95rem; }
-  .bp-main { flex-direction: column; align-items: center; }
-  .bp-pieces-panel { flex-direction: row; }
-  #bp-pieces { width: 360px; height: 120px; }
-  #bp-canvas { width: 320px; height: 320px; }
-  .memory-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 600px) {
+  /* ---- Header ---- */
+  .site-header { padding: 10px 12px; }
+  .logo { font-size: 0.9rem; }
+
+  /* ---- Modal ---- */
+  .modal-card { padding: 28px 20px 24px; }
+  .crown-emoji { font-size: 42px; }
+  .modal-games-preview { flex-wrap: wrap; }
+
+  /* ---- Block puzzle: stack vertically ---- */
+  .bp-main {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Canvas fills available width minus padding */
+  #bp-canvas {
+    width: min(320px, calc(100vw - 40px));
+    height: min(320px, calc(100vw - 40px));
+    display: block;
+  }
+
+  /* Pieces panel goes horizontal below the grid */
+  .bp-pieces-panel {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    width: min(320px, calc(100vw - 40px));
+  }
+
+  .pieces-label { display: none; } /* Hidden — too cramped */
+
+  #bp-pieces {
+    width: min(320px, calc(100vw - 40px));
+    height: 100px;
+  }
+
+  /* ---- Memory grid ---- */
+  .memory-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
   .mem-card-front { font-size: 1.4rem; }
-  .modal-card { padding: 36px 24px 32px; }
+
+  /* ---- Controls ---- */
+  .bp-controls { gap: 8px; }
+  .ctrl-btn { padding: 9px 18px; font-size: 0.85rem; }
+  .switcher-btn { padding: 8px 16px; font-size: 0.85rem; }
 }
 
 @media (max-width: 360px) {
-  #bp-canvas { width: 288px; height: 288px; }
-  .memory-grid { gap: 6px; }
+  #bp-canvas  { width: calc(100vw - 32px); height: calc(100vw - 32px); }
+  #bp-pieces  { width: calc(100vw - 32px); height: 88px; }
+  .memory-grid { gap: 5px; }
+  .mem-card-front { font-size: 1.1rem; }
 }
 
 /* ============================================

@@ -168,21 +168,35 @@ const BlockPuzzle = (() => {
     });
   }
 
+  function isHorizontalPanel() {
+    return pCanvas.width > pCanvas.height;
+  }
+
   function drawPiecesPanel() {
     pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
     pCtx.fillStyle = 'rgba(61,43,31,0.5)';
     pCtx.roundRect(0, 0, pCanvas.width, pCanvas.height, 8);
     pCtx.fill();
 
-    const slot = pCanvas.height / 3;
+    const horiz = isHorizontalPanel();
+    const slot  = horiz ? pCanvas.width / 3 : pCanvas.height / 3;
+
     pieces.forEach((piece, i) => {
       if (!piece) return;
       const { shape, color } = piece;
-      const offsetY = i * slot + slot / 2;
       const pw = shape[0].length * pieceSize;
-      const ph = shape.length * pieceSize;
-      const startX = (pCanvas.width - pw) / 2;
-      const startY = offsetY - ph / 2;
+      const ph = shape.length   * pieceSize;
+
+      let startX, startY;
+      if (horiz) {
+        const offsetX = i * slot + slot / 2;
+        startX = offsetX - pw / 2;
+        startY = (pCanvas.height - ph) / 2;
+      } else {
+        const offsetY = i * slot + slot / 2;
+        startX = (pCanvas.width - pw) / 2;
+        startY = offsetY - ph / 2;
+      }
 
       shape.forEach((row, r) => {
         row.forEach((cell, c) => {
@@ -279,15 +293,23 @@ const BlockPuzzle = (() => {
   }
 
   function pieceAt(x, y) {
-    const slot = pCanvas.height / 3;
+    const horiz = isHorizontalPanel();
+    const slot  = horiz ? pCanvas.width / 3 : pCanvas.height / 3;
     for (let i = 0; i < 3; i++) {
       if (!pieces[i]) continue;
       const { shape } = pieces[i];
       const pw = shape[0].length * pieceSize;
-      const ph = shape.length * pieceSize;
-      const offsetY = i * slot + slot / 2;
-      const startX = (pCanvas.width - pw) / 2;
-      const startY = offsetY - ph / 2;
+      const ph = shape.length   * pieceSize;
+      let startX, startY;
+      if (horiz) {
+        const offsetX = i * slot + slot / 2;
+        startX = offsetX - pw / 2;
+        startY = (pCanvas.height - ph) / 2;
+      } else {
+        const offsetY = i * slot + slot / 2;
+        startX = (pCanvas.width - pw) / 2;
+        startY = offsetY - ph / 2;
+      }
       // Expand hitbox a bit
       if (x >= startX - 8 && x <= startX + pw + 8 && y >= startY - 8 && y <= startY + ph + 8) {
         return i;
@@ -421,12 +443,27 @@ const BlockPuzzle = (() => {
     pCanvas = document.getElementById('bp-pieces');
     pCtx    = pCanvas.getContext('2d');
 
-    // Layout
+    // ---- Sync canvas pixel resolution to its CSS display size ----
+    // This ensures touch/mouse coordinate maths and sharpness are correct on all screens.
+    const cRect = canvas.getBoundingClientRect();
+    const pRect = pCanvas.getBoundingClientRect();
+
+    const cw = Math.round(cRect.width)  || 360;
+    const ch = Math.round(cRect.height) || 360;
+    const pw = Math.round(pRect.width)  || 120;
+    const ph = Math.round(pRect.height) || 360;
+
+    canvas.width  = cw;
+    canvas.height = ch;
+    pCanvas.width  = pw;
+    pCanvas.height = ph;
+
+    // Layout — computed after canvas dimensions are correct
     const pad = 4;
-    cellSize = Math.floor((canvas.width - pad * 2) / COLS);
-    gridX = pad;
-    gridY = pad;
-    pieceSize = Math.floor(pCanvas.width * 0.55 / 3);
+    cellSize  = Math.floor((canvas.width - pad * 2) / COLS);
+    gridX     = pad;
+    gridY     = pad;
+    pieceSize = Math.max(10, Math.floor(pCanvas.width * 0.55 / 3));
 
     currentLevel = 1;
     resetBoard();
