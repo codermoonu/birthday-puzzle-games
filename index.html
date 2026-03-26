@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Amrita 🌸 — Block Puzzle Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- BIRTHDAY MODAL -->
+<div id="birthday-modal" class="modal-overlay active">
+  <div class="modal-card">
+    <div class="modal-leaves top-left"></div>
+    <div class="modal-leaves top-right"></div>
+    <div class="crown-emoji">👑</div>
+    <div class="modal-title-wrap">
+      <h1 class="modal-title">Happy Birthday</h1>
+      <h2 class="modal-subtitle">Amrita 🌸</h2>
+    </div>
+    <div class="modal-divider"></div>
+    <p class="modal-message">
+      You are a winner already, Amrita — but I still challenge you to complete the following levels and win <span class="heart-inline">♥</span> hearts!
+    </p>
+    <p class="modal-hint">Collect <strong>100 points</strong> + <strong>5 hearts</strong> to unlock your birthday surprise 🎁</p>
+    <div class="modal-games-preview">
+      <button class="game-tab-btn active" data-game="block">🧩 Block Puzzle</button>
+      <button class="game-tab-btn" data-game="memory">🃏 Memory Cards</button>
+    </div>
+    <button class="modal-cta" id="start-btn">
+      <span>Let's Play!</span>
+      <span class="btn-sparkle">✦</span>
+    </button>
+    <div class="modal-bottom-leaves"></div>
+  </div>
+</div>
+
+<!-- BIRTHDAY CELEBRATION OVERLAY -->
+<div id="celebration-overlay" class="celebration-overlay hidden">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="celebration-card">
+    <div class="celebration-emoji">🎂</div>
+    <h1 class="celebration-title">You Did It, Amrita!</h1>
+    <p class="celebration-note" id="celebration-note">
+      Happy Birthday, Amrita 🌸 You came, you played, and you won — just like you always do in everything you set your heart to. Today is yours. May it be filled with warmth, laughter, and all the things that make you smile. You are so loved, so cherished, and so incredibly special. Here's to you — the girl who never stops shining. ✨
+    </p>
+    <div class="celebration-hearts">♥ ♥ ♥ ♥ ♥</div>
+    <button class="modal-cta" onclick="restartGame()">Play Again 🎮</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="logo">🌸 Amrita's Quest</div>
+  </div>
+  <div class="header-center">
+    <div class="score-display">
+      <span class="score-label">Score</span>
+      <span class="score-value" id="total-score">0</span>
+    </div>
+    <div class="hearts-display" id="hearts-display">
+      <span class="heart empty">♥</span>
+      <span class="heart empty">♥</span>
+      <span class="heart empty">♥</span>
+      <span class="heart empty">♥</span>
+      <span class="heart empty">♥</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="level-badge" id="level-badge">Level 1</div>
+    <button class="sound-btn" id="sound-btn" title="Toggle Sound">🔊</button>
+  </div>
+</header>
+
+<!-- GAME SWITCHER -->
+<div class="game-switcher">
+  <button class="switcher-btn active" id="btn-block" onclick="switchGame('block')">🧩 Block Puzzle</button>
+  <button class="switcher-btn" id="btn-memory" onclick="switchGame('memory')">🃏 Memory Cards</button>
+</div>
+
+<!-- BLOCK PUZZLE GAME -->
+<div id="game-block" class="game-container">
+  <div class="game-info-bar">
+    <div class="level-progress">
+      <span id="bp-level-label">Level 1 — Clear rows to earn hearts!</span>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="bp-progress"></div>
+      </div>
+    </div>
+    <div class="bp-score-mini">Lines: <strong id="bp-lines">0</strong></div>
+  </div>
+
+  <div class="bp-main">
+    <div class="bp-grid-wrap">
+      <canvas id="bp-canvas" width="360" height="360"></canvas>
+    </div>
+    <div class="bp-pieces-panel">
+      <div class="pieces-label">Next Pieces</div>
+      <canvas id="bp-pieces" width="120" height="360"></canvas>
+    </div>
+  </div>
+
+  <div class="bp-controls">
+    <button class="ctrl-btn" onclick="bpNewGame()">↺ Restart</button>
+    <button class="ctrl-btn" onclick="bpNextLevel()">Next Level ➜</button>
+  </div>
+</div>
+
+<!-- MEMORY CARD GAME -->
+<div id="game-memory" class="game-container hidden">
+  <div class="game-info-bar">
+    <div class="level-progress">
+      <span id="mem-level-label">Level 1 — Match the pairs!</span>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="mem-progress"></div>
+      </div>
+    </div>
+    <div class="bp-score-mini">Moves: <strong id="mem-moves">0</strong></div>
+  </div>
+  <div class="memory-grid" id="memory-grid"></div>
+  <div class="bp-controls">
+    <button class="ctrl-btn" onclick="memNewGame()">↺ Restart</button>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/audio.js"></script>
+<script src="js/confetti.js"></script>
+<script src="js/block-puzzle.js"></script>
+<script src="js/memory-game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
